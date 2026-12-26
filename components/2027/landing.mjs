@@ -18,7 +18,7 @@ const profiles = [
   ["gosan", [5, 9], " source-photo gosan"],
   ["tag", [2, 7], ""],
   ["james", [1, 2], ""],
-  ["maeve", [7], ""],
+  ["maeve", [7], " source-photo maeve"],
 ];
 
 const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");

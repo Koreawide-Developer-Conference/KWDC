@@ -241,6 +241,7 @@ main{background:#eeeff3}
 .profile .portrait.source-photo img{position:absolute;display:block;max-width:none;height:auto;border-radius:0}
 .portrait.seri img{width:140%;left:-20%;top:-6.65%}
 .portrait.gosan img{width:132.18%;left:-.04%;top:-22.57%}
+.portrait.maeve img{width:270%;left:-50%;top:-28%}
 .portrait.source-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#eeeff3);pointer-events:none}
 
 /* Keep the tab highlight's measured bounds stable during interaction. */
