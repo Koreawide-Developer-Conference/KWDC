@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "KWDC27 · Call for Speakers",
+    "description": "Join KWDC27 in Seoul on April 16–17, 2027. Propose a conference talk or lead a hands-on session for the Apple community."
+  },
+  "header": {
+    "apply": "Apply to Speak",
+    "switch": "한국어로 전환",
+    "language": "KOR"
+  },
+  "hero": {
+    "intro": [
+      "To explore new possibilities,",
+      "we return to the heart of what we build."
+    ],
+    "add": "Add to Calendar"
+  },
+  "concept": {
+    "title": "New possibilities, a clearer purpose",
+    "paragraphs": [
+      "The way we build is changing fast. New technologies and AI help us bring ideas to life sooner. We have more ways than ever to turn an idea into something people can use.",
+      "With more possibilities come harder choices. What should we build? Who are we building it for? Where can our skills make a difference?",
+      "Even as our tools change, good work still calls for a deep understanding of technology, attention to how people experience it, and a clear sense of why we build.",
+      "Some of us start with code, others with design or a product idea. We meet at the same question. What matters most in what we make? That’s where we begin exploring what comes next."
+    ]
+  },
+  "speakers": {
+    "subtitle": "Share your work at KWDC27",
+    "summary": "Give a conference talk or lead a hands-on session. Each takes place at a different venue and follows a different format. Explore both options before applying.",
+    "tabs": "Session type"
+  },
+  "info": ["Date", "Venue", "Duration", "Format"],
+  "sessions": {
+    "conference": {
+      "title": "Conference Session",
+      "lead": "Share what you’ve learned about development, design, or product planning in the Apple ecosystem.",
+      "body": [
+        "Introduce a new technology, explore a technical question, or walk us through a project. Tell us about a problem you solved or a decision you faced while building a product.",
+        "Plan your talk around what the audience will take away, whether that’s a new skill, a different perspective, or a lesson from your experience."
+      ],
+      "venue": "aT Center Grand Hall · Yangjae, Seoul",
+      "address": "Grand Hall, 5F, aT Center, 27 Gangnam-daero, Seocho-gu, Seoul",
+      "format": "Onstage presentation"
+    },
+    "hands-on": {
+      "title": "Hands-on Session",
+      "lead": "Guide participants through a workshop where they learn by doing.",
+      "body": [
+        "Give participants a chance to write code, design something, or try a tool as you guide them through each step.",
+        "Choose a task they can complete in 40 minutes. By the end, they should have made something or tried a new technique for themselves."
+      ],
+      "venue": "Apple Office, ASEM Tower · Samseong, Seoul",
+      "address": "Apple Office, ASEM Tower, 517 Yeongdong-daero, Gangnam-gu, Seoul",
+      "format": "Guided workshop"
+    }
+  },
+  "calendar": {
+    "title": "Save the dates",
+    "add": "Add Day {{day}} to Calendar",
+    "alt": "KWDC attendees watching a speaker on stage"
+  },
+  "organizers": {
+    "title": "Meet the KWDC27 organizers",
+    "nicknames": {
+      "sup": "Sup",
+      "mini": "Mini",
+      "mungi": "Mungi",
+      "joid": "Joid",
+      "rta": "Rta",
+      "mint": "Mint",
+      "rinda": "Rinda",
+      "seri": "Seri",
+      "tov": "Tov",
+      "joo": "Joo",
+      "simi": "Simi",
+      "gosan": "Gosan",
+      "tag": "Tag",
+      "james": "James",
+      "maeve": "Maeve"
+    },
+    "teams": ["KWDC27 Chair", "Planning", "Publicity", "Sponsorship", "Volunteers", "Speakers", "Development", "Design", "Broadcast", "Ticketing"]
+  },
+  "footer": {
+    "title": "KWDC Code of Conduct",
+    "rules": [
+      "KWDC values diversity and works to provide a safe, enjoyable experience free from harassment for everyone.",
+      "Everyone is welcome regardless of gender, gender identity, age, sexual orientation, disability, appearance, body size, race, ethnicity, religion, or any other characteristic.",
+      "Respect everyone’s intellectual property and privacy. KWDC restricts content that infringes intellectual property rights or violates personal privacy.",
+      "Treat others with respect and courtesy. Please keep inappropriate material out of the event.",
+      "Follow all safety signs, instructions, and rules.",
+      "KWDC may refuse entry to or remove anyone who behaves dangerously or acts with malicious intent.",
+      "Everyone must follow this code of conduct. Contact the organizing team at any time if you need help."
+    ],
+    "channels": "Official channels",
+    "contact": "Contact the KWDC27 organizers"
+  }
+}

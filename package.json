@@ -4,6 +4,8 @@
   "private": true,
   "homepage": "https://kwdc.dev",
   "scripts": {
+    "build:2027": "node scripts/export-kwdc27.mjs",
+    "check:2027": "node scripts/sync-kwdc27-preview.mjs --check && node scripts/export-kwdc27.mjs && node --test scripts/kwdc27*.test.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

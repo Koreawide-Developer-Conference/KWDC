@@ -18,5 +18,6 @@ export const metadata: Metadata = {
 export default async function Page({ params }: { params: Promise<{ lng: string }>}) {
   let { lng } = await params;
   if (languages.indexOf(lng) < 0) lng = fallbackLng;
-  redirect(`/${lng}/2025`);
+  const year = process.env.KWDC_DEFAULT_YEAR === "2027" ? "2027" : "2025";
+  redirect(`/${lng}/${year}/`);
 }

@@ -7,7 +7,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 1,
   }));
+  const languages = { ko: "https://kwdc.dev/ko/2027/", en: "https://kwdc.dev/en/2027/" };
+  const event = process.env.KWDC_DEFAULT_YEAR === "2027"
+    ? Object.values(languages).map(url => ({ url, alternates: { languages }, priority: 1 }))
+    : [];
   return [
+    ...event,
     {
       url: "https://kwdc.dev/2025",
       lastModified: new Date(),

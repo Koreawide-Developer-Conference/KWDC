@@ -5,13 +5,19 @@ import { usePathname } from "next/navigation";
 import React from "react";
 
 import { GLOBAL_TICKET_LINK, TICKET_LINK } from "@/constants";
-import { LangProps, languages } from "@/i18n/settings";
+import { cookieName, LangProps, languages } from "@/i18n/settings";
 import Chevron from "@/public/assets/2024/icons/chevron_down_white.svg";
 import Logo from "@/public/assets/2025/icons/kwdc25_white.svg";
 
 export const Navigation: React.FC<LangProps> = ({ params }) => {
   const [ticketLink, setTicketLink] = React.useState(TICKET_LINK);
   const pathname = usePathname();
+  // Record explicit choices only. A referral or prefetched link is not a selection.
+  const rememberLanguage = (lang: string) => {
+    try {
+      document.cookie = `${cookieName}=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    } catch { /* Language links also work when cookies are disabled. */ }
+  };
   const scrollToSection = (id: string) => () => {
     const el = document.getElementById(id);
     if (el) {
@@ -67,6 +73,7 @@ export const Navigation: React.FC<LangProps> = ({ params }) => {
             .map((lang) => (
               <Link
                 key={lang}
+                onClick={() => rememberLanguage(lang)}
                 href={pathname.includes("/ko/") ? pathname.replace("/ko/", "/en/") : pathname.replace("/en/", "/ko/")}
                 className='p-3 max-sm:hidden'
               >
@@ -104,6 +111,7 @@ export const Navigation: React.FC<LangProps> = ({ params }) => {
                   .map((lang) => (
                     <Link
                       key={lang}
+                      onClick={() => rememberLanguage(lang)}
                       href={
                         pathname.includes("/ko/") ? pathname.replace("/ko/", "/en/") : pathname.replace("/en/", "/ko/")
                       }
