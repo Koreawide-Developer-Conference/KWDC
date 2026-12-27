@@ -22,8 +22,10 @@ const json = JSON.stringify(translations).replaceAll("<","\\u003c");
 const script = '<script type="application/json" id="kwdc-translations">' + json +
   '</script>\n<script>\n' + read(assets+"landing.js") + '</script>';
 const types = {png:"image/png",svg:"image/svg+xml",jpg:"image/jpeg",webp:"image/webp",woff2:"font/woff2"};
+// Both translations are embedded, so the offline copy only needs the subset.
+const css = read(assets+"landing.css").replace(/^@font-face\{font-family:HeroPretendard;.*$/m, "");
 const output = render("ko",copies.ko,new URL("https://kwdc.dev/"+preview),true)
-  .replace('<link rel="stylesheet" href="/assets/2027/landing.css">',()=>"<style>"+read(assets+"landing.css")+"</style>")
+  .replace('<link rel="stylesheet" href="/assets/2027/landing.css">',()=>"<style>"+css+"</style>")
   .replace('<script src="/assets/2027/landing.js"></script>',()=>script)
   .replace(/(["(])\/assets\/2027\/([\w-]+\.(\w+))(?=[" )])/g,(_,start,name,ext)=>{
     const data = readFileSync(new URL("../"+assets+name,import.meta.url));

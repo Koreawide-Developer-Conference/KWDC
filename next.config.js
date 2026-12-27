@@ -28,6 +28,20 @@ const nextConfig = {
 
     return config;
   },
+  async headers() {
+    // Unversioned artwork can change. Keep its lifetime short and revalidate code.
+    if (process.env.NODE_ENV === "development") return [];
+    return [
+      {
+        source: "/assets/2027/:file.:ext(webp|svg|woff2|png|jpg)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+      {
+        source: "/assets/2027/:file.:ext(css|js)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

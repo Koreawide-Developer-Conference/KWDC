@@ -60,3 +60,40 @@ test("bundle contains only year-specific paths and complete localized pages", ()
     }
   }
 });
+
+test("each locale preloads the CSS hero for exactly one viewport range", () => {
+  const css = read("assets/2027/landing.css");
+  for (const lang of ["ko", "en"]) {
+    const html = read(lang + "/2027/index.html");
+    const links = html.match(/<link rel="preload" as="image"[^>]*>/g);
+    assert.equal(links.length, 2);
+    for (const [image, media] of [
+      ["hero-mobile.webp", "(max-width: 760px)"],
+      ["hero.webp", "not all and (max-width: 760px)"],
+    ]) {
+      const src = "/assets/2027/" + image;
+      assert(links.some(link => link.includes('href="' + src + '"') && link.includes('media="' + media + '"')));
+      assert(css.includes("url(" + src + ")"));
+    }
+  }
+});
+
+test("bilingual subset covers both sessions and preserves variable weights and advances", async () => {
+  const { createRequire } = await import("node:module");
+  const fontkit = createRequire(import.meta.url)("next/dist/compiled/@next/font/dist/fontkit").default;
+  const font = name => fontkit(readFileSync(new URL("assets/2027/" + name + ".woff2", output)));
+  const original = font("pretendard");
+  const subset = font("kwdc-letter");
+  assert.deepEqual(subset.variationAxes, original.variationAxes);
+  const chars = new Set();
+  for (const lang of ["ko", "en"]) {
+    const html = read(lang + "/2027/index.html");
+    const text = html.split("<body>")[1].split("</body>")[0].replace(/<[^>]+>/g, "");
+    for (const ch of text) chars.add(ch.codePointAt(0));
+  }
+  for (const code of chars) {
+    if (!original.hasGlyphForCodePoint(code)) continue;
+    assert(subset.hasGlyphForCodePoint(code), "Missing character " + String.fromCodePoint(code));
+    assert.equal(subset.glyphForCodePoint(code).advanceWidth, original.glyphForCodePoint(code).advanceWidth);
+  }
+});

@@ -7,11 +7,13 @@ body{margin:0;color:#23252b;background:#23252b;font-family:-apple-system,BlinkMa
 footer{align-items:flex-start;gap:32px;flex-wrap:wrap}footer section{flex:1 1 560px;max-width:860px}footer h2{font-size:22px}footer ul{padding-left:1.25em;margin:16px 0 0}footer li{line-height:1.7;margin-top:6px;color:#eeeff3}
 
 /* Hero from First.Container, scaled from the 1440px desktop artboard. */
+/* KWDC Letter is the bilingual variable subset. Keep the full font for new copy. */
+@font-face{font-family:KWDCLetter;src:url(/assets/2027/kwdc-letter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:HeroPretendard;src:url(/assets/2027/pretendard.woff2) format('woff2');font-weight:100 900;font-display:swap}
 .hero{
   background:linear-gradient(to bottom, rgb(35 37 43 / 0%) 50%, #23252b),
     radial-gradient(ellipse at center, #1b1b1e, #2c3038);
-  font-family:HeroPretendard,sans-serif;
+  font-family:KWDCLetter,HeroPretendard,sans-serif;
 }
 .hero::before{
   content:"";
@@ -19,7 +21,7 @@ footer{align-items:flex-start;gap:32px;flex-wrap:wrap}footer section{flex:1 1 56
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background:url(/assets/2027/hero.png) center top/100% 100% no-repeat;
+  background:url(/assets/2027/hero.webp) center top/100% 100% no-repeat;
   /* The Figma graphic ends at 1130px in the 1835px hero. */
   mask-image:linear-gradient(to bottom, #000 61.6%, transparent 70%);
 }
@@ -41,9 +43,9 @@ footer{align-items:flex-start;gap:32px;flex-wrap:wrap}footer section{flex:1 1 56
 .day p{font-size:calc(32 * var(--u));line-height:1;margin:0}
 .day .pill{width:calc(325 * var(--u));height:calc(93 * var(--u));padding:0;display:grid;place-items:center;font-size:calc(32 * var(--u));font-weight:600;line-height:1.4}
 }
-@media(max-width:760px){.hero::before{bottom:auto;height:1080px;background-size:auto 1080px}.hero .intro{background:#eeeff3d9;border-radius:16px;padding:8px 12px;width:fit-content}.day strong{font-weight:500}}
+@media(max-width:760px){.hero::before{background-image:url(/assets/2027/hero-mobile.webp);bottom:auto;height:1080px;background-size:auto 1080px}.hero .intro{background:#eeeff3d9;border-radius:16px;padding:8px 12px;width:fit-content}.day strong{font-weight:500}}
 
-body{--speaker-bg:#1b1b1e;font-family:HeroPretendard,-apple-system,sans-serif}
+body{--speaker-bg:#1b1b1e;font-family:KWDCLetter,HeroPretendard,-apple-system,sans-serif}
 .brand-logo,.gallery-grid img{display:block;max-width:100%}
 header .brand-logo{width:139px}header small{border-left:1px solid #fff8;padding-left:16px;line-height:1}
 h2{font-weight:500;letter-spacing:-.02em}

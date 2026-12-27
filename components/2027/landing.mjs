@@ -88,6 +88,8 @@ export function render(lang, copy, url, preview = false) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${preview ? "" : `<link rel="preload" as="image" href="/assets/2027/hero-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/2027/hero.webp" media="not all and (max-width: 760px)" fetchpriority="high">`}
 <title>${text("meta.title")}</title>
 <meta name="description" content="${text("meta.description")}">
 <link rel="canonical" href="${canonical}">
@@ -166,7 +168,7 @@ export function render(lang, copy, url, preview = false) {
         ${each((_,i)=>tag("a","add"+i,`class="pill${i?" dark":""}" download="KWDC27-DAY${i+1}.ics" href="${strings["ics"+i]}"`))}
       </div>
     </div>
-    <div class="invite-photo"><img src="/assets/2027/calendar.png" alt="${text("calendar.alt")}"></div>
+    <div class="invite-photo"><img loading="lazy" decoding="async" width="560" height="430" src="/assets/2027/calendar.webp" alt="${text("calendar.alt")}"></div>
   </article>
   <section class="organizers">
     ${tag("h2","organizers.title")}
@@ -174,7 +176,7 @@ export function render(lang, copy, url, preview = false) {
       ${profiles.map(([id,,extra],i) => {
         const nickname = "organizers.nicknames." + id;
         return `<article class="profile">
-          <div class="portrait${extra}"><img src="/assets/2027/profile-${i+1}.${i===7?"webp":"jpg"}" alt="${text(nickname)}"></div>
+          <div class="portrait${extra}"><img loading="lazy" decoding="async" src="/assets/2027/portrait-${i+1}.webp" alt="${text(nickname)}"></div>
           ${tag("small","role"+i)}${tag("h3",nickname)}
         </article>`;
       }).join("\n")}
