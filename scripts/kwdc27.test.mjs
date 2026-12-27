@@ -63,7 +63,7 @@ test("four localized calendars share stable UIDs and exclusive end dates", () =>
 test("standalone preview has all resources and translations", () => {
   const html = read("KWDC27-design-preview.html");
   assert(!/(?:src="|url\()\/assets\//.test(html));
-  assert.equal(html.match(/data:image\//g).length,24);
+  assert.equal(html.match(/data:image\//g).length,25); // Includes both desktop and mobile hero images.
   assert.equal(html.match(/data:font\//g).length,1);
   const json = JSON.parse(html.match(/id="kwdc-translations">(.+?)<\/script>/)[1]);
   for (const lang of ["ko","en"]) {
@@ -161,6 +161,7 @@ test("all 15 portraits use the localized nickname for both alt and heading", () 
     const html = render(lang,dict,new URL("https://kwdc.dev/"+lang+"/2027/"));
     const cards = [...html.matchAll(/<article class="profile">([\s\S]*?)<\/article>/g)];
     assert.equal(cards.length,15);
+    assert.equal(html.match(/<img [^>]*loading="lazy"[^>]*src="\/assets\/2027\/(?:portrait-\d+|calendar)\.webp"/g)?.length,16);
     const names = cards.map(([,card]) => {
       const [,id,name] = card.match(/<h3 data-copy="organizers.nicknames\.(\w+)">([^<]+)<\/h3>/);
       assert.equal(name,dict.organizers.nicknames[id]);
